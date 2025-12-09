@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Duckworth's Treats — Full Site</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  /* ---------- Fonts + base ---------- */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600&display=swap');
+  :root{
+    --accent:#d66b8a;    /* primary */
+    --accent-2:#6b8fd6;  /* secondary */
+    --bg:#fffaf6;
+    --card:#ffffff;
+    --muted:#6c757d;
+    --radius:14px;
+    --container:1150px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,var(--bg),#fff);
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+  .wrap{max-width:var(--container);margin:0 auto;padding:1rem}
+
+  /* ---------- Header / logo ---------- */
+  header.site-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;
+    background:transparent;
+  }
+  .brand{
+    display:flex;gap:12px;align-items:center;
+  }
+  .logo-svg{width:56px;height:56px;flex:0 0 56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ff93b0);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(214,103,135,0.12)}
+  .logo-svg svg{width:40px;height:40px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.08));}
+  .brand h1{margin:0;font-family:"Playfair Display",serif;font-size:20px;color:var(--accent);letter-spacing:0.2px}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+  nav.main-nav{display:flex;gap:10px;align-items:center}
+  nav a{color:#333;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+  nav a:hover{background:rgba(0,0,0,0.03)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    margin-top:18px;
+    display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;
+  }
+  .hero-card{
+    background:linear-gradient(180deg,#fff,#fffaf8);
+    padding:34px;border-radius:18px;box-shadow:0 20px 60px rgba(200,120,160,0.06);
+  }
+  .hero h2{margin:0;font-family:"Playfair Display",serif;font-size:36px;color:var(--accent)}
+  .hero p.lead{color:var(--muted);font-size:16px;margin-top:12px}
+  .hero .cta-row{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{background:var(--accent);color:white;padding:12px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+  .btn.secondary{background:white;border:2px solid #ffe6ee;color:var(--accent);font-weight:700}
+  .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:#444}
+
+  /* ---------- Controls: color theme / premium toggle ---------- */
+  .controls{display:flex;gap:12px;align-items:center;justify-content:flex-end}
+  .theme-dot{width:28px;height:28px;border-radius:8px;cursor:pointer;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+  .theme-pick{display:flex;gap:8px;align-items:center}
+
+  /* ---------- Content area ---------- */
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:28px;align-items:start}
+  .card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 18px 60px rgba(40,40,40,0.04)}
+  .muted{color:var(--muted)}
+
+  /* ---------- Products list ---------- */
+  .product-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .product{
+    border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fff,#fff);box-shadow:0 10px 40px rgba(30,30,30,0.04);transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .product:hover{transform:translateY(-6px);box-shadow:0 22px 60px rgba(25,25,25,0.08)}
+  .product img{width:100%;height:180px;object-fit:cover;display:block}
+  .product .info{padding:12px}
+  .product h3{margin:6px 0 4px;font-size:18px}
+  .product p.desc{font-size:14px;color:var(--muted);margin:0}
+  .product .price{margin-top:10px;font-weight:800;color:var(--accent)}
+  .product .actions{display:flex;gap:8px;margin-top:12px}
+  .qty{width:66px;padding:8px;border-radius:8px;border:1px solid #eee}
+
+  /* ---------- Cart sidebar ---------- */
+  .cart{
+    position:sticky;top:20px;
+  }
+  .cart h4{margin:0 0 12px}
+  .cart-item{display:flex;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff);align-items:center}
+  .cart-item img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+  .cart-item .meta{flex:1}
+  .cart-summary{margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff)}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* ---------- Gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+  .gallery img{width:100%;height:110px;object-fit:cover;border-radius:10px;cursor:pointer;transition:transform .18s}
+  .gallery img:hover{transform:scale(1.03)}
+
+  /* ---------- About / packaging ---------- */
+  .about{font-size:16px;line-height:1.6}
+  .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#fff1f6,#fff);font-weight:700;color:var(--accent);font-size:13px}
+
+  /* ---------- Contact form ---------- */
+  form .row{display:flex;gap:10px}
+  input,textarea,select{
+    width:100%;padding:12px;border-radius:10px;border:1px solid #eee;font-size:14px;margin-top:8px
+  }
+  .inline{display:inline-block;width:auto}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:36px;padding:28px 0;text-align:center;background:linear-gradient(180deg,#fff,#fffaf8);border-top:1px solid #fff}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr;gap:18px}
+    .grid{grid-template-columns:1fr}
+    nav.main-nav{display:none}
+  }
+
+  /* ---------- Modal view (product preview) ---------- */
+  .modal{
+    position:fixed;inset:0;background:rgba(20,20,20,0.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:999;backdrop-filter:blur(4px)
+  }
+  .modal .inner{background:white;padding:18px;border-radius:12px;max-width:860px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .modal img{width:100%;height:320px;object-fit:cover;border-radius:8px}
+  .close-x{position:absolute;top:18px;right:18px;background:#fff;padding:8px;border-radius:10px;border:0;cursor:pointer}
+
+  /* small niceties */
+  .muted-2{color:#8a8690;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo-svg" aria-hidden="true">
+        <!-- SVG logo generated inline -->
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="url(#g)" />
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#d66b8a" offset="0"/>
+              <stop stop-color="#ff93b0" offset="1"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(11,10)" fill="#fff">
+            <path d="M18 0c-4 0-7.7 3.4-8 7.7C7.7 9 6 10 4 10 1.8 10 0 12 0 14.5 0 17 1.8 18.8 4 18.8h28c2.2 0 4-1.8 4-4V6C36 3.4 33.6 0 30 0H18z"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h1>Duckworth's Treats</h1>
+        <p class="muted">Handmade macarons • Small-batch • Locally baked</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#menu" onclick="scrollToSection(event,'menu')">Menu</a>
+      <a href="#gallery" onclick="scrollToSection(event,'gallery')">Gallery</a>
+      <a href="#about-section" onclick="scrollToSection(event,'about-section')">About</a>
+      <a href="#order" onclick="scrollToSection(event,'order')">Order</a>
+    </nav>
+
+    <div class="controls">
+      <div class="theme-pick small">
+        <span class="small muted-2">Theme</span>
+        <div class="theme-dot" style="background:linear-gradient(90deg,#ffd6e6,#ffb6c1)" title="Pink" onclick="setTheme('pink')"></div>
+        <div class="theme-dot" style="background:linear-gradient(90deg,#b0f0d6,#6bd3a8)" title="Mint" onclick="setTheme('mint')"></div>
+        <div class="theme-dot" style="background:linear-gradient(90deg,#d8d0ff,#bdb3ff)" title="Lilac" onclick="setTheme('lilac')"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + quick cart -->
+  <section class="hero">
+    <div class="hero-card">
+      <h2>Small-batch macarons, baked with love</h2>
+      <p class="lead">Artisan flavors, seasonal specialties, and packaging perfect for gifting. Free pickup within 5 miles; delivery options available.</p>
+
+      <div class="cta-row">
+        <button class="btn" onclick="scrollToSectionViaId('menu')">Order Now</button>
+        <button class="btn secondary" onclick="scrollToSectionViaId('gallery')">See Photos</button>
+      </div>
+
+      <div style="margin-top:18px" class="muted-2 small">
+        <strong>Allergen notice:</strong> contains nuts, eggs, dairy. Contact us for custom requests.
+      </div>
+
+      <div style="margin-top:16px" class="small muted-2">
+        <span class="badge">Local Baker</span>
+        <span style="margin-left:8px">Free pickup • Wedding orders welcome • Vegan options on request</span>
+      </div>
+    </div>
+
+    <aside class="card cart" aria-label="Cart">
+      <h4>Your Cart</h4>
+      <div id="cart-contents" style="display:flex;flex-direction:column;gap:8px;min-height:120px">
+        <div class="muted-2">No items yet — add some macarons!</div>
+      </div>
+
+      <div class="cart-summary" id="cart-summary">
+        <div class="small">Subtotal: <strong id="subtotal">$0.00</strong></div>
+        <div class="small">Delivery: <strong id="delivery-fee">$0.00</strong></div>
+        <h3 style="margin:8px 0" id="cart-total">$0.00</h3>
+
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" onclick="openCheckoutPanel()">Checkout</button>
+          <button class="btn ghost" onclick="clearCart()">Clear</button>
+        </div>
+
+        <div style="margin-top:10px;font-size:13px;color:var(--muted)">
+          Tip: choose "Pay on pickup" to take orders without card setup.
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Main Grid -->
+  <div class="grid">
+
+    <!-- Products -->
+    <main>
+      <section id="menu" class="card" aria-labelledby="menu-heading">
+        <h3 id="menu-heading" style="margin:0 0 10px;font-size:22px">Our Menu</h3>
+        <p class="muted small">Select flavors and add to cart. Click an image for a larger preview.</p>
+
+        <div class="product-list" id="product-list"></div>
+      </section>
+
+      <!-- Gallery -->
+      <section id="gallery" class="card" style="margin-top:18px">
+        <h3 style="margin:0 0 8px">Photo Gallery</h3>
+        <p class="muted small">Replace these with your photos for a better shop experience.</p>
+        <div class="gallery" id="gallery-grid"></div>
+      </section>
+
+      <!-- About -->
+      <section id="about-section" class="card" style="margin-top:18px">
+        <h3 style="margin:0 0 8px">About Duckworth's Treats</h3>
+        <div class="about">
+          <p>Hello — I'm <strong>Ellie Duckworth</strong>, the baker behind Duckworth's Treats. I started making macarons for friends and family and realized how much joy a small box of carefully crafted treats can bring. I bake in small batches using high-quality ingredients, seasonal fillings, and classic French technique.</p>
+          <p style="margin-top:12px"><strong>Packaging & care:</strong> Macarons are packaged in a temperature-safe box. Keep refrigerated for up to 5 days or freeze for up to 30 days; thaw in refrigerator for 2–3 hours before serving. Handle gently — they are delicate!</p>
+
+          <h4 style="margin-top:14px">Services</h4>
+          <ul>
+            <li>Custom color sets & corporate gifting</li>
+            <li>Wedding & event orders (bulk discounts)</li>
+            <li>Vegan & nut-free options available by request</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Right Column: Order form + extras -->
+    <aside>
+      <section class="card" id="order" aria-labelledby="order-heading">
+        <h3 id="order-heading" style="margin:0 0 8px">Place Order</h3>
+
+        <form id="order-form" onsubmit="submitOrder(event)">
+          <label class="small">Full name</label>
+          <input type="text" id="cust-name" name="name" placeholder="Jane Doe" required>
+
+          <label class="small">Email</label>
+          <input type="email" id="cust-email" name="_replyto" placeholder="you@example.com" required>
+
+          <div class="row">
+            <div style="flex:1">
+              <label class="small">Pickup or Delivery?</label>
+              <select id="fulfillment" onchange="updateDeliveryFields()" required>
+                <option value="pickup">Pickup (free)</option>
+                <option value="delivery">Delivery (fee may apply)</option>
+              </select>
+            </div>
+            <div style="width:120px">
+              <label class="small">Phone (opt)</label>
+              <input type="tel" id="cust-phone" name="phone" placeholder="(555) 555-5555">
+            </div>
+          </div>
+
+          <div id="delivery-fields" style="display:none;margin-top:8px">
+            <label class="small">Delivery address</label>
+            <input type="text" id="delivery-address" placeholder="123 Main St, City, ST">
+            <label class="small">Distance (miles) — estimated</label>
+            <input type="number" id="delivery-distance" min="0" step="0.1" value="0">
+            <div class="small muted-2">Delivery fee is calculated automatically (see below)</div>
+          </div>
+
+          <label class="small" style="margin-top:8px">Notes / order details</label>
+          <textarea id="order-notes" rows="3" placeholder="Preferred pickup date, flavors, allergens"></textarea>
+
+          <label class="small" style="margin-top:8px">Payment method</label>
+          <select id="payment-method">
+            <option value="pickup">Pay on pickup (no card)</option>
+            <option value="stripe">Card (requires Stripe server — see instructions)</option>
+            <option value="paypal">PayPal (requires merchant configuration)</option>
+          </select>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" type="submit">Submit Order</button>
+            <button type="button" class="btn ghost" onclick="printOrder()">Print</button>
+          </div>
+
+          <div style="margin-top:10px" class="small muted-2">
+            Orders submitted via this form will be emailed to the bakery via Formspree (replace endpoint in the code).
+          </div>
+        </form>
+
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)">
+          <strong>Delivery rules:</strong> Free delivery up to 3 miles. For 3–8 miles: $5. Beyond 8 miles: $10 + contact us.
+        </div>
+
+        <hr style="margin:12px 0;border:none;border-top:1px dashed #eee">
+
+        <div style="font-size:13px" class="muted-2">
+          <strong>Admin</strong>
+          <div style="margin-top:8px">
+            <button class="btn ghost" onclick="downloadOrderJSON()">Download Order JSON</button>
+            <button class="btn ghost" onclick="copyOrderSummary()">Copy Order Summary</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <h4 style="margin:0 0 8px">Shipping & pick-up</h4>
+        <p class="small muted-2">Pickup available at 42 Baker St. We deliver within the local area. For larger events we offer catered delivery & setup (contact for quote).</p>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    © <span id="year"></span> Duckworth's Treats — handcrafted with care • <span class="muted-2">Follow us @duckworthstreats</span>
+  </footer>
+
+</div>
+
+<!-- ---------- Product Preview Modal ---------- -->
+<div id="modal" style="display:none" class="modal" aria-hidden="true">
+  <button class="close-x" onclick="closeModal()">✕</button>
+  <div class="inner">
+    <img id="modal-img" src="" alt="Product image">
+    <div style="padding:6px 6px 0">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc" class="muted-2"></p>
+      <p style="margin-top:12px" class="price" id="modal-price"></p>
+      <div style="margin-top:12px">
+        <label>Quantity <input id="modal-qty" type="number" min="1" value="1" class="qty"></label>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn" onclick="modalAddToCart()">Add to cart</button>
+        <button class="btn ghost" onclick="closeModal()">Close</button>
+      </div>
+      <div style="margin-top:12px" class="small muted-2">You can edit quantities later in the cart.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   CONFIG & DATA
+   ========================= */
+// Formspree demo endpoint - REPLACE with your form ID to receive emails:
+// e.g. https://formspree.io/f/yourFormId
+const ORDER_ENDPOINT = 'https://formspree.io/f/mgegjlqz'; // demo — update to your own
+
+// PRODUCTS: replace image URLs with your own photos as needed.
+const products = [
+  { id: 'vanilla', name:'Vanilla Bean', price:1800, img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e', desc:'Classic vanilla bean ganache. 12-pack' },
+  { id: 'strawberry', name:'Strawberry Bliss', price:2000, img:'https://images.unsplash.com/photo-1509358271058-acd22cc04cc1', desc:'Bright strawberry buttercream. 12-pack' },
+  { id: 'chocolate', name:'Chocolate Ganache', price:2200, img:'https://images.unsplash.com/photo-1563798398499-7e5d0f59cbb8', desc:'Deep chocolate ganache center. 12-pack' },
+  { id: 'pistachio', name:'Pistachio', price:2200, img:'https://images.unsplash.com/photo-1486427944299-d1955d23e34d', desc:'Toasted pistachio filling. 12-pack' },
+  { id: 'lemon', name:'Lemon Meringue', price:1750, img:'https://images.unsplash.com/photo-1505250469679-203ad9ced0cb', desc:'Zesty lemon curd heart. 12-pack' },
+  { id: 'rose', name:'Rose & Raspberry', price:2000, img:'https://images.unsplash.com/photo-1499636443406-37fab9f6b0af', desc:'Floral rose with raspberry jam. 12-pack' },
+  { id: 'salted', name:'Salted Caramel', price:2300, img:'https://images.unsplash.com/photo-1544025162-d76694265947', desc:'Salted caramel buttercream. 12-pack' },
+  { id: 'matcha', name:'Matcha Green Tea', price:2100, img:'https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642', desc:'Delicate matcha filling. 12-pack' },
+  { id: 'coffee', name:'Espresso', price:2100, img:'https://images.unsplash.com/photo-1544986581-efac024faf62', desc:'Intense espresso buttercream. 12-pack' },
+  { id: 'lavender', name:'Lavender Honey', price:2000, img:'https://images.unsplash.com/photo-1526964587925-8f1f1f16b4b2', desc:'Subtle lavender with honey. 12-pack' },
+  { id: 'almond', name:'Almond Crunch', price:2100, img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e', desc:'Almond praline center. 12-pack' },
+  { id: 'seasonal', name:'Chef\'s Seasonal', price:2400, img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c', desc:'Rotating seasonal flavor. 12-pack' }
+];
+
+// Gallery placeholders (swap with your photos)
+const galleryImages = [
+  'https://images.unsplash.com/photo-1546080843-0d8f9f6e8b83',
+  'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0',
+  'https://images.unsplash.com/photo-1414235077428-338989a2e8c0',
+  'https://images.unsplash.com/photo-1499636136210-6f4ee915583e',
+  'https://images.unsplash.com/photo-1527515637468-9a0d39d1e7a6',
+  'https://images.unsplash.com/photo-1505250469679-203ad9ced0cb'
+];
+
+/* =========================
+   STATE & UTILITIES
+   ========================= */
+let cart = JSON.parse(localStorage.getItem('dt_cart') || '{}');
+function saveCart(){ localStorage.setItem('dt_cart', JSON.stringify(cart)); updateCartUI(); }
+function centsToD(n){ return '$' + (n/100).toFixed(2); }
+function findProduct(id){ return products.find(p=>p.id===id); }
+function formatDateISO(){ return (new Date()).toISOString(); }
+
+/* =========================
+   RENDERING: products + gallery
+   ========================= */
+function renderProducts(){
+  const wrap = document.getElementById('product-list');
+  wrap.innerHTML = '';
+  products.forEach(p=>{
+    const el = document.createElement('div'); el.className='product';
+    el.innerHTML = `
+      <img src="${p.img}" alt="${escapeHtml(p.name)}" onclick="openModal('${p.id}')">
+      <div class="info">
+        <h3>${escapeHtml(p.name)}</h3>
+        <p class="desc">${escapeHtml(p.desc)}</p>
+        <div class="price">${centsToD(p.price)}</div>
+        <div class="actions">
+          <input class="qty" id="qty-${p.id}" type="number" min="1" value="1" />
+          <button class="btn" onclick="addToCartFromUI('${p.id}')">Add</button>
+          <button class="btn ghost" onclick="openModal('${p.id}')">Preview</button>
+        </div>
+      </div>
+    `;
+    wrap.appendChild(el);
+  });
+}
+
+function renderGallery(){
+  const g = document.getElementById('gallery-grid');
+  g.innerHTML = '';
+  galleryImages.forEach((src,i)=>{
+    const img = document.createElement('img');
+    img.src = src; img.alt = 'Gallery ' + (i+1);
+    img.onclick = ()=>openLightbox(src);
+    g.appendChild(img);
+  });
+}
+
+/* =========================
+   CART: add / render / update
+   ========================= */
+function addToCartFromUI(id){
+  const qEl = document.getElementById('qty-'+id);
+  const qty = Math.max(1, parseInt(qEl.value || 1, 10));
+  cart[id] = (cart[id] || 0) + qty;
+  saveCart();
+  toast('Added to cart');
+}
+function modalAddToCart(){
+  const id = document.getElementById('modal').dataset.pid;
+  const qty = Math.max(1, parseInt(document.getElementById('modal-qty').value||1,10));
+  cart[id] = (cart[id] || 0) + qty;
+  saveCart();
+  closeModal();
+  toast('Added to cart');
+}
+function updateCartUI(){
+  const container = document.getElementById('cart-contents');
+  container.innerHTML = '';
+  const keys = Object.keys(cart);
+  if(keys.length === 0){
+    container.innerHTML = '<div class="muted-2">No items yet — add some macarons!</div>';
+  } else {
+    let subtotal = 0;
+    keys.forEach(id=>{
+      const qty = cart[id];
+      const p = findProduct(id);
+      if(!p) return;
+      const row = document.createElement('div'); row.className='cart-item';
+      row.innerHTML = `
+        <img src="${p.img}" alt="${escapeHtml(p.name)}">
+        <div class="meta">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>${escapeHtml(p.name)}</strong>
+            <span class="small muted-2">${centsToD(p.price*qty)}</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:6px;align-items:center">
+            <input type="number" min="1" value="${qty}" data-id="${id}" class="qty" style="width:80px" onchange="changeQty(event)">
+            <button class="btn ghost" onclick="removeFromCart('${id}')">Remove</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(row);
+      subtotal += p.price * qty;
+    });
+    // subtotal + delivery fee calculation
+    const distance = parseFloat(document.getElementById('delivery-distance').value || 0);
+    const fulfillment = document.getElementById('fulfillment').value;
+    const delivery = calculateDeliveryFee(fulfillment, distance);
+    document.getElementById('subtotal').textContent = centsToD(subtotal);
+    document.getElementById('delivery-fee').textContent = centsToD(delivery);
+    document.getElementById('cart-total').textContent = centsToD(subtotal + delivery);
+  }
+  saveCartLocalOnly(); // update localStorage already done by saveCart(); this ensures UI sync
+}
+function changeQty(e){
+  const id = e.target.dataset.id;
+  const val = Math.max(1, parseInt(e.target.value||1,10));
+  cart[id] = val;
+  saveCart();
+}
+function removeFromCart(id){
+  delete cart[id];
+  saveCart();
+}
+function clearCart(){ cart = {}; saveCart(); toast('Cart cleared'); }
+function saveCartLocalOnly(){ localStorage.setItem('dt_cart', JSON.stringify(cart)); }
+
+/* =========================
+   DELIVERY & FEES
+   ========================= */
+function updateDeliveryFields(){
+  const sel = document.getElementById('fulfillment').value;
+  if(sel === 'delivery'){
+    document.getElementById('delivery-fields').style.display = 'block';
+  } else {
+    document.getElementById('delivery-fields').style.display = 'none';
+    document.getElementById('delivery-distance').value = 0;
+  }
+  updateCartUI();
+}
+function calculateDeliveryFee(fulfillment, distance){
+  if(fulfillment !== 'delivery') return 0;
+  const d = Number(distance || 0);
+  if(d <= 3) return 0;
+  if(d > 3 && d <= 8) return 500; // $5.00
+  if(d > 8) return 1000; // $10.00 (or contact)
+  return 0;
+}
+
+/* =========================
+   CHECKOUT panel (order via Formspree)
+   ========================= */
+function openCheckoutPanel(){
+  // Scroll to order form
+  scrollToSectionViaId('order');
+  toast('Review your order & submit the form to place it');
+}
+
+async function submitOrder(e){
+  e.preventDefault();
+  const keys = Object.keys(cart);
+  if(keys.length === 0){ alert('Your cart is empty'); return; }
+
+  // prepare payload
+  const items = keys.map(id=>{
+    const p = findProduct(id);
+    return { id: p.id, name: p.name, qty: cart[id], price_cents: p.price, line_total: p.price * cart[id] };
+  });
+  const subtotal = items.reduce((s,i)=>s+i.line_total,0);
+  const distance = Number(document.getElementById('delivery-distance').value || 0);
+  const delivery = calculateDeliveryFee(document.getElementById('fulfillment').value, distance);
+  const total = subtotal + delivery;
+
+  const payload = {
+    timestamp: formatDateISO(),
+    customer_name: document.getElementById('cust-name').value,
+    customer_email: document.getElementById('cust-email').value,
+    customer_phone: document.getElementById('cust-phone').value,
+    fulfillment: document.getElementById('fulfillment').value,
+    delivery_address: document.getElementById('delivery-address').value || '',
+    delivery_distance: distance,
+    payment_method: document.getElementById('payment-method').value,
+    notes: document.getElementById('order-notes').value || '',
+    items: items,
+    subtotal_cents: subtotal,
+    delivery_cents: delivery,
+    total_cents: total
+  };
+
+  // send to formspree
+  try{
+    const formData = new FormData();
+    formData.append('order', JSON.stringify(payload, null, 2));
+    formData.append('email', payload.customer_email || 'noemail@example.com');
+    formData.append('_subject', `New order from ${payload.customer_name || 'unknown'}`);
+    // POST to ORDER_ENDPOINT
+    const res = await fetch(ORDER_ENDPOINT, { method:'POST', body: formData });
+    if(res.ok){
+      toast('Order submitted — thank you!');
+      clearCart();
+      document.getElementById('order-form').reset();
+    } else {
+      const text = await res.text().catch(()=>res.statusText);
+      alert('Order failed: ' + text);
+    }
+  }catch(err){
+    console.error(err);
+    alert('Network error sending order. (See console)');
+  }
+}
+
+/* =========================
+   MODAL / LIGHTBOX / PREVIEW
+   ========================= */
+function openModal(id){
+  const p = findProduct(id);
+  if(!p) return;
+  const modal = document.getElementById('modal');
+  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-title').textContent = p.name;
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal-price').textContent = centsToD(p.price);
+  document.getElementById('modal-qty').value = 1;
+  modal.style.display = 'flex';
+  modal.dataset.pid = id;
+  modal.setAttribute('aria-hidden','false');
+}
+function closeModal(){
+  const modal = document.getElementById('modal');
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden','true');
+}
+function openLightbox(src){
+  // reuse modal for gallery
+  document.getElementById('modal-img').src = src;
+  document.getElementById('modal-title').textContent = 'Photo';
+  document.getElementById('modal-desc').textContent = '';
+  document.getElementById('modal-price').textContent = '';
+  document.getElementById('modal-qty').value = 1;
+  document.getElementById('modal').style.display = 'flex';
+}
+
+/* =========================
+   UTILS: toast, escape, smooth scroll
+   ========================= */
+function toast(msg){
+  const t = document.createElement('div'); t.textContent = msg;
+  t.style.position='fixed';t.style.right='18px';t.style.bottom='18px';t.style.background='#111';
+  t.style.color='white';t.style.padding='10px 12px';t.style.borderRadius='10px';t.style.zIndex=9999;
+  t.style.opacity='0';t.style.transition='opacity .25s';
+  document.body.appendChild(t);
+  requestAnimationFrame(()=> t.style.opacity='1');
+  setTimeout(()=> { t.style.opacity='0'; setTimeout(()=>t.remove(),300); }, 2300);
+}
+function escapeHtml(s){ return (s+'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function scrollToSection(ev,id){ ev.preventDefault(); document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+function scrollToSectionViaId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+/* =========================
+   ADMIN: print / copy / JSON download
+   ========================= */
+function getOrderObject(){
+  const keys = Object.keys(cart);
+  const items = keys.map(id=>{
+    const p = findProduct(id);
+    return { id: p.id, name: p.name, qty: cart[id], unit_cents: p.price, total_cents: p.price*cart[id] };
+  });
+  const subtotal = items.reduce((s,i)=>s+i.total_cents,0);
+  const distance = Number(document.getElementById('delivery-distance').value || 0);
+  const delivery = calculateDeliveryFee(document.getElementById('fulfillment').value, distance);
+  return {
+    created_at: formatDateISO(),
+    customer: { name: document.getElementById('cust-name').value, email: document.getElementById('cust-email').value },
+    items, subtotal_cents: subtotal, delivery_cents: delivery, total_cents: subtotal+delivery
+  };
+}
+function downloadOrderJSON(){
+  const blob = new Blob([JSON.stringify(getOrderObject(),null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'order.json'; a.click();
+  URL.revokeObjectURL(url);
+  toast('Downloaded order.json');
+}
+function copyOrderSummary(){
+  const obj = getOrderObject();
+  const lines = [`Order — Duckworth's Treats`, `Created: ${obj.created_at}`, `Customer: ${obj.customer.name} <${obj.customer.email}>`, '', `Items:`];
+  obj.items.forEach(i => lines.push(`${i.qty} x ${i.name} — ${centsToD(i.unit_cents)} each — ${centsToD(i.total_cents)}`));
+  lines.push('', `Subtotal: ${centsToD(obj.subtotal_cents)}`, `Delivery: ${centsToD(obj.delivery_cents)}`, `Total: ${centsToD(obj.total_cents)}`);
+  navigator.clipboard?.writeText(lines.join('\n')).then(()=>toast('Copied order summary'));
+}
+
+/* =========================
+   THEME switcher
+   ========================= */
+function setTheme(t){
+  if(t==='pink'){ document.documentElement.style.setProperty('--accent','#d66b8a'); document.documentElement.style.setProperty('--accent-2','#ff93b0'); }
+  if(t==='mint'){ document.documentElement.style.setProperty('--accent','#2fb48f'); document.documentElement.style.setProperty('--accent-2','#97f1d0'); }
+  if(t==='lilac'){ document.documentElement.style.setProperty('--accent','#7b61ff'); document.documentElement.style.setProperty('--accent-2','#bdb3ff'); }
+}
+
+/* =========================
+   PRINT (simple)
+   ========================= */
+function printOrder(){
+  const obj = getOrderObject();
+  let html = `<h2>Order — Duckworth's Treats</h2><p>Created: ${obj.created_at}</p><p>Customer: ${obj.customer.name} &lt;${obj.customer.email}&gt;</p><hr>`;
+  obj.items.forEach(i=> html += `<div>${i.qty} x ${i.name} — ${centsToD(i.total_cents)}</div>`);
+  html += `<hr><div>Subtotal: ${centsToD(obj.subtotal_cents)}</div><div>Delivery: ${centsToD(obj.delivery_cents)}</div><h3>Total: ${centsToD(obj.total_cents)}</h3>`;
+  const w = window.open('','_blank');
+  w.document.write(html);
+  w.document.close();
+  w.print();
+}
+
+/* =========================
+   LIGHTWEIGHT storage sync & onload
+   ========================= */
+function init(){
+  renderProducts();
+  renderGallery();
+  updateCartUI();
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // restore theme from localStorage (optional)
+  const saved = localStorage.getItem('dt_theme'); if(saved) setTheme(saved);
+}
+window.addEventListener('load', init);
+
+/* =========================
+   small convenience: save theme selection
+   ========================= */
+const themeDots = document.querySelectorAll('.theme-dot');
+themeDots.forEach(d => d.addEventListener('click', ()=> localStorage.setItem('dt_theme','pink'))); // saved in setTheme called above
+
+</script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
